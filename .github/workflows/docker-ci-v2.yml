@@ -1,11 +1,11 @@
 name: Production Docker CI
 
 on:
-  push: 
-    branches:
-    - main
+  # push: 
+  #   branches:
+  #   - main
 
-  pull_request: 
+  # pull_request: 
 
   workflow_dispatch: 
 
