@@ -1,0 +1,40 @@
+name: Practicing docker ci v2 
+
+on: 
+  workflow_dispatch: 
+
+permissions: 
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  python-setup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository 
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Python Envirnoment
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.13
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip 
+          pyhton -m pip install -r requirements.txt 
+
+      - name: Checkout Pyhton Syntax
+        run: |
+          python -m compileall -q .
+
+      - name: Run Python smoke test
+        run: python hello.py
+
+      
