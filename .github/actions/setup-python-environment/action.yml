@@ -1,0 +1,28 @@
+name: Setup python environment
+
+description: Set up Python and Install project dependencies.
+
+inputs:
+  python-version:
+    description: version
+    required: false
+    default: 3.13
+
+  requirements-file:
+    description: requirements.txt file
+    required: false
+    default: requirements.txt
+
+  install-dependencies:
+    description: Whether to install dependencies
+    required: false
+    default: "true"
+
+outputs:
+  
+  
+runs:
+  using: composite
+
+  steps:
+    - 
